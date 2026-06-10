@@ -114,17 +114,29 @@ Ensure your IAM user (or role) has these permissions:
   "Version": "2012-10-17",
   "Statement": [
     {
+      "Sid": "AllowListBuckets",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::myapp-dev-bucket",
+        "arn:aws:s3:::myapp-prod-bucket"
+      ]
+    },
+    {
+      "Sid": "AllowObjectOperationsWithTagging",
       "Effect": "Allow",
       "Action": [
         "s3:PutObject",
         "s3:GetObject",
         "s3:DeleteObject",
-        "s3:ListBucket"
+        "s3:PutObjectTagging",
+        "s3:GetObjectTagging",
+        "s3:DeleteObjectTagging"
       ],
       "Resource": [
-        "arn:aws:s3:::myapp-dev-bucket",
         "arn:aws:s3:::myapp-dev-bucket/*",
-        "arn:aws:s3:::myapp-prod-bucket",
         "arn:aws:s3:::myapp-prod-bucket/*"
       ]
     }
